@@ -76,9 +76,10 @@ const mapDispatchToProps = dispatch => ({
 
 class Profile extends React.Component {
   componentWillMount() {
-    this.props.onLoad(page => agent.Articles.byAuthor(this.props.match.params.username, page), Promise.all([
-      agent.Profile.get(this.props.match.params.username),
-      agent.Articles.byAuthor(this.props.match.params.username)
+    const username = this.props.match.params.username;
+    this.props.onLoad(page => agent.Articles.byAuthor(username, page), Promise.all([
+      agent.Profile.get(username),
+      agent.Articles.byAuthor(username)
     ]));
   }
 
