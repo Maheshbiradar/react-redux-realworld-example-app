@@ -47,7 +47,7 @@ const Articles = {
   all: page =>
     requests.get(`/articles?${limit(10, page)}`),
   byAuthor: (author, page) =>
-    requests.get(`/articles?author=${encode(author)}&${limit(5, page)}`),
+    requests.get(`/articles?author=${encode(author)}&${limit(10, page)}`),
   byTag: (tag, page) =>
     requests.get(`/articles?tag=${encode(tag)}&${limit(10, page)}`),
   del: slug =>
@@ -55,7 +55,7 @@ const Articles = {
   favorite: slug =>
     requests.post(`/articles/${slug}/favorite`),
   favoritedBy: (author, page) =>
-    requests.get(`/articles?favorited=${encode(author)}&${limit(5, page)}`),
+    requests.get(`/articles?favorited=${encode(author)}&${limit(10, page)}`),
   feed: () =>
     requests.get('/articles/feed?limit=10&offset=0'),
   get: slug =>

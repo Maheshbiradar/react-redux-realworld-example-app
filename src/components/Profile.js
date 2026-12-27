@@ -66,7 +66,7 @@ const mapDispatchToProps = dispatch => ({
     type: FOLLOW_USER,
     payload: agent.Profile.follow(username)
   }),
-  onLoad: payload => dispatch({ type: PROFILE_PAGE_LOADED, payload }),
+  onLoad: (pager, payload) => dispatch({ type: PROFILE_PAGE_LOADED, pager, payload }),
   onUnfollow: username => dispatch({
     type: UNFOLLOW_USER,
     payload: agent.Profile.unfollow(username)
@@ -76,7 +76,7 @@ const mapDispatchToProps = dispatch => ({
 
 class Profile extends React.Component {
   componentWillMount() {
-    this.props.onLoad(Promise.all([
+    this.props.onLoad(page => agent.Articles.byAuthor(this.props.match.params.username, page), Promise.all([
       agent.Profile.get(this.props.match.params.username),
       agent.Articles.byAuthor(this.props.match.params.username)
     ]));
@@ -155,7 +155,7 @@ class Profile extends React.Component {
                 pager={this.props.pager}
                 articles={this.props.articles}
                 articlesCount={this.props.articlesCount}
-                state={this.props.currentPage} />
+                currentPage={this.props.currentPage} />
             </div>
 
           </div>
